@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Post Generator</title>
+  <meta name="description" content="Transform your ideas into polished LinkedIn posts with AI" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i data-lucide="linkedin" class="logo-icon"></i>
+          <h1>LinkedIn Post Generator</h1>
+        </div>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="input-panel glass-card">
+        <div class="panel-header">
+          <i data-lucide="edit-3" class="panel-icon"></i>
+          <h2>Create Your Post</h2>
+        </div>
+        <div class="input-wrapper">
+          <textarea
+            id="post-input"
+            placeholder="Enter your idea, topic, or key points..."
+            rows="6"
+          ></textarea>
+          <div class="input-meta">
+            <span id="word-count" class="meta-text">0 words</span>
+          </div>
+        </div>
+        <div class="tone-selector">
+          <span class="tone-label">Tone:</span>
+          <div class="tone-pills">
+            <button class="tone-pill active" data-tone="educational">
+              <i data-lucide="book-open" class="pill-icon"></i>
+              Educational
+            </button>
+            <button class="tone-pill" data-tone="storytelling">
+              <i data-lucide="book" class="pill-icon"></i>
+              Storytelling
+            </button>
+            <button class="tone-pill" data-tone="growth">
+              <i data-lucide="trending-up" class="pill-icon"></i>
+              Personal Growth
+            </button>
+            <button class="tone-pill" data-tone="tech">
+              <i data-lucide="code" class="pill-icon"></i>
+              Tech/Professional
+            </button>
+          </div>
+        </div>
+        <button id="generate-btn" class="generate-btn">
+          <i data-lucide="sparkles"></i>
+          <span>Generate Post</span>
+          <kbd class="shortcut-hint">Ctrl+Enter</kbd>
+        </button>
+      </section>
+
+      <section class="output-panel glass-card">
+        <div class="panel-header">
+          <i data-lucide="file-text" class="panel-icon"></i>
+          <h2>Generated Post</h2>
+        </div>
+        <div id="output-container" class="output-container">
+          <div class="output-placeholder">
+            <i data-lucide="message-square" class="placeholder-icon"></i>
+            <p>Your generated LinkedIn post will appear here</p>
+          </div>
+        </div>
+        <div class="output-actions">
+          <button id="copy-btn" class="action-btn" disabled>
+            <i data-lucide="copy"></i>
+            <span>Copy</span>
+          </button>
+          <button id="regenerate-btn" class="action-btn" disabled>
+            <i data-lucide="refresh-cw"></i>
+            <span>Regenerate</span>
+          </button>
+          <button id="save-btn" class="action-btn" disabled>
+            <i data-lucide="save"></i>
+            <span>Save</span>
+          </button>
+          <div class="char-counter">
+            <span id="char-count">0</span> / 3,000 characters
+          </div>
+        </div>
+      </section>
+
+      <section class="history-panel glass-card">
+        <button id="history-toggle" class="history-toggle">
+          <i data-lucide="clock" class="panel-icon"></i>
+          <h2>Post History</h2>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </button>
+        <div id="history-content" class="history-content collapsed">
+          <div id="history-list" class="history-list">
+            <div class="history-empty">
+              <p>No saved posts yet</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="modal glass-card">
+        <div class="modal-header">
+          <h2><i data-lucide="settings"></i> Settings</h2>
+          <button id="modal-close" class="icon-btn" aria-label="Close settings">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label for="api-key-input">OpenRouter API Key</label>
+            <div class="api-key-wrapper">
+              <input
+                type="password"
+                id="api-key-input"
+                placeholder="sk-or-v1-..."
+              />
+              <button id="toggle-api-visibility" class="icon-btn" aria-label="Toggle API key visibility">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+            <p class="setting-hint">Your key is stored locally and never sent to any server except OpenRouter</p>
+          </div>
+          <div class="setting-group">
+            <h3>Danger Zone</h3>
+            <button id="clear-history-btn" class="danger-btn">
+              <i data-lucide="trash-2"></i>
+              <span>Clear All History</span>
+            </button>
+          </div>
+          <div class="setting-group about">
+            <h3>About</h3>
+            <p>LinkedIn Post Generator uses AI to transform your ideas into engaging, professional posts optimized for the LinkedIn algorithm.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
